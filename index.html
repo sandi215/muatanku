@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MuatanKu — Cocokkan Muatan, Jalan Tepat Waktu</title>
+<meta name="description" content="MuatanKu mencocokkan muatan truk dengan transporter yang tersedia dan membantu pengirim mengatur pengiriman tepat jadwal.">
+<style>
+:root{--bg:#0b1220;--card:#111a2e;--card2:#16223c;--line:#243355;--txt:#eef2fb;--mut:#9fb0d0;--acc:#ffb020;--acc2:#ff7a1a;--ok:#2fd48c;--rad:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#0b1220,#0e1730 60%,#0b1220);color:var(--txt);line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+header{padding:28px 0 8px}
+.badge{display:inline-block;background:rgba(255,176,32,.14);color:var(--acc);border:1px solid rgba(255,176,32,.4);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.12;margin:14px 0 10px}
+h1 span{color:var(--acc)}
+.sub{color:var(--mut);font-size:17px;max-width:640px}
+.story{margin:22px 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);padding:16px 18px;color:#d7e0f4}
+.story b{color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+@media(min-width:820px){.grid{grid-template-columns:400px 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:20px}
+.card h2{font-size:19px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+label:first-of-type{margin-top:0}
+select,input{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:12px;font-size:16px}
+select:focus,input:focus{outline:2px solid var(--acc);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button.cta{width:100%;margin-top:20px;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#1a1200;border:0;border-radius:12px;padding:15px;font-size:17px;font-weight:800;cursor:pointer}
+button.cta:active{transform:scale(.99)}
+.err{color:#ff8a8a;font-size:14px;margin-top:10px;min-height:20px}
+.hint{color:var(--mut);font-size:13px;margin-top:10px}
+.result{border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin-bottom:14px;background:var(--card2)}
+.result.top{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.rhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.rname{font-weight:800;font-size:17px}
+.score{background:rgba(47,212,140,.15);color:var(--ok);border:1px solid rgba(47,212,140,.4);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.meta{color:var(--mut);font-size:14px;margin-top:6px}
+.price{font-size:20px;font-weight:800;color:var(--acc);margin-top:10px}
+.price small{font-size:13px;color:var(--mut);font-weight:500}
+.tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;background:#0d1526;border:1px solid var(--line);color:#c6d3ee;padding:3px 9px;border-radius:999px}
+button.pick{margin-top:12px;background:transparent;border:1px solid var(--acc);color:var(--acc);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:15px}
+button.pick:hover{background:rgba(255,176,32,.12)}
+.empty{color:var(--mut);text-align:center;padding:36px 10px}
+.summary{white-space:pre-wrap;background:#0d1526;border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:14px;margin-top:14px;display:none}
+.how{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+@media(min-width:700px){.how{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px}
+.step .n{font-size:26px}
+.step h3{font-size:16px;margin:6px 0 4px}
+.step p{color:var(--mut);font-size:14px}
+footer{color:var(--mut);font-size:13px;text-align:center;margin-top:36px}
+.hist{margin-top:14px;font-size:13px;color:var(--mut)}
+.hist div{padding:6px 0;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">🚛 Merry Shipmas · Fetch.ai “Hire Your Next Agent”</span>
+  <h1>Muatan<span>Ku</span></h1>
+  <p class="sub">Cocokkan muatan dengan truk yang tersedia, dapatkan estimasi ongkos, dan atur pengiriman tepat jadwal — tanpa telepon satu-satu.</p>
+  <div class="story">Dibangun dari pengalaman nyata: <b>Sandi</b>, sopir truk Colt Diesel rute <b>Bandung–Jakarta</b> tiap dua hari. Muatan sering ada, truk sering kosong pulang — yang hilang cuma pencocokannya. MuatanKu adalah agen pencocok itu.</div>
+</header>
+
+<div class="grid">
+  <section class="card" aria-label="Form pengirim">
+    <h2>📦 Kirim Muatan</h2>
+    <form id="form">
+      <div class="row">
+        <div><label for="asal">Kota asal</label><select id="asal" required></select></div>
+        <div><label for="tujuan">Kota tujuan</label><select id="tujuan" required></select></div>
+      </div>
+      <label for="jenis">Jenis barang</label>
+      <select id="jenis">
+        <option>Umum / campuran</option><option>Sembako &amp; bahan pokok</option>
+        <option>Material bangunan</option><option>Elektronik</option>
+        <option>Furnitur</option><option>Hasil tani / perkebunan</option>
+        <option>Paket &amp; dokumen (kargo ringan)</option><option>Barang mudah pecah</option>
+      </select>
+      <div class="row">
+        <div><label for="berat">Berat (kg)</label><input id="berat" type="number" min="1" max="30000" value="1500" required></div>
+        <div><label for="tanggal">Tanggal kirim</label><input id="tanggal" type="date" required></div>
+      </div>
+      <label for="truk">Preferensi truk (opsional)</label>
+      <select id="truk">
+        <option value="">Otomatis — pilihkan yang cocok</option>
+        <option>Pickup / L300</option><option>Colt Diesel Engkel</option>
+        <option>Colt Diesel Double</option><option>Fuso</option><option>Tronton / Wingbox</option>
+      </select>
+      <button class="cta" type="submit">🔍 Carikan Truk</button>
+      <p class="err" id="err"></p>
+      <p class="hint">Gratis dicoba. Estimasi ongkos adalah perkiraan pasar rute tersebut — harga final disepakati dengan transporter.</p>
+    </form>
+    <div class="hist" id="hist"></div>
+  </section>
+
+  <section class="card" aria-label="Hasil rekomendasi">
+    <h2>🏆 Rekomendasi Transporter</h2>
+    <div id="hasil"><div class="empty">Isi form di samping, lalu tekan <b>Carikan Truk</b>.<br>Agen MuatanKu akan menilai rute, kapasitas, jadwal, dan tarif tiap armada.</div></div>
+    <div class="summary" id="summary"></div>
+  </section>
+</div>
+
+<div class="how">
+  <div class="step"><div class="n">1️⃣</div><h3>Ceritakan muatanmu</h3><p>Rute, jenis barang, berat, dan tanggal kirim. Cukup 30 detik dari HP.</p></div>
+  <div class="step"><div class="n">2️⃣</div><h3>Agen mencocokkan</h3><p>Agen menilai armada yang rutenya searah, kapasitasnya cukup, dan jadwalnya pas — termasuk truk yang pulang kosong.</p></div>
+  <div class="step"><div class="n">3️⃣</div><h3>Sepakati &amp; jalan</h3><p>Lihat estimasi ongkos transparan, pilih transporter, kirim ringkasan permintaan. Muatan jalan tepat waktu.</p></div>
+</div>
+
+<footer>MuatanKu v1 · Dibangun untuk Merry Shipmas — Fetch.ai “Hire Your Next Agent” · Data armada pada demo ini adalah contoh untuk menunjukkan cara agen mencocokkan.</footer>
+</div>
+
+<script>
+const KOTA={Bandung:[-6.91,107.61],Jakarta:[-6.20,106.85],Bogor:[-6.60,106.80],Bekasi:[-6.24,107.00],Karawang:[-6.32,107.29],Cirebon:[-6.71,108.56],Semarang:[-6.97,110.42],Yogyakarta:[-7.80,110.37],Solo:[-7.57,110.82],Surabaya:[-7.25,112.75],Malang:[-7.98,112.62],Tasikmalaya:[-7.33,108.22],Sukabumi:[-6.92,106.93],Cianjur:[-6.82,107.14],Garut:[-7.21,107.91],Purwakarta:[-6.56,107.44],Tangerang:[-6.18,106.63],Serang:[-6.12,106.15],Palembang:[-2.99,104.76],Lampung:[-5.43,105.27]};
+const TRUK={"Pickup / L300":{kap:1200,base:300000,perkm:2500},"Colt Diesel Engkel":{kap:2500,base:450000,perkm:3500},"Colt Diesel Double":{kap:4500,base:550000,perkm:4500},"Fuso":{kap:8000,base:800000,perkm:6500},"Tronton / Wingbox":{kap:16000,base:1200000,perkm:9000}};
+// Data armada contoh (demo): nama, basis, rute rutin, truk, rating, hari kosong (0=Minggu)
+const ARMADA=[
+["Armada Bandung Raya","Bandung",["Bandung","Jakarta","Bekasi","Karawang"],"Colt Diesel Double",4.9,[1,3,5]],
+["Trans Priangan Jaya","Bandung",["Bandung","Jakarta","Bogor","Sukabumi"],"Colt Diesel Engkel",4.8,[2,4,6]],
+["Sandi Trans (Colt Diesel)","Bandung",["Bandung","Jakarta"],"Colt Diesel Double",5.0,[1,3,5,0]],
+["Jabodetabek Cargo","Jakarta",["Jakarta","Bandung","Bogor","Tangerang","Bekasi"],"Fuso",4.7,[1,2,3,4,5,6]],
+["Pantura Express","Cirebon",["Cirebon","Semarang","Jakarta","Bandung"],"Tronton / Wingbox",4.8,[2,4]],
+["Semarang Logistik","Semarang",["Semarang","Solo","Yogyakarta","Surabaya"],"Fuso",4.6,[1,3,5]],
+["Jatim Transindo","Surabaya",["Surabaya","Malang","Semarang","Solo"],"Tronton / Wingbox",4.7,[2,5]],
+["Priangan Timur Angkutan","Tasikmalaya",["Tasikmalaya","Bandung","Garut","Jakarta"],"Colt Diesel Engkel",4.8,[3,6]],
+["Banten Raya Trans","Serang",["Serang","Tangerang","Jakarta","Lampung"],"Fuso",4.5,[1,4]],
+["Sumsel Cargo Line","Palembang",["Palembang","Lampung","Jakarta"],"Tronton / Wingbox",4.6,[2,5]],
+["L300 Bandung Kota","Bandung",["Bandung","Cianjur","Sukabumi","Garut"],"Pickup / L300",4.9,[1,2,3,4,5,6,0]],
+["Karawang Industri Trans","Karawang",["Karawang","Bekasi","Jakarta","Bandung","Purwakarta"],"Colt Diesel Double",4.7,[1,2,4,5]]
+];
+const $=id=>document.getElementById(id);
+for(const k of Object.keys(KOTA)){for(const s of["asal","tujuan"]){const o=document.createElement("option");o.textContent=k;$(s).appendChild(o);}}
+$("asal").value="Bandung";$("tujuan").value="Jakarta";
+const today=new Date();$("tanggal").value=today.toISOString().slice(0,10);$("tanggal").min=today.toISOString().slice(0,10);
+function jarak(a,b){const R=6371,[la1,lo1]=KOTA[a],[la2,lo2]=KOTA[b];const dLa=(la2-la1)*Math.PI/180,dLo=(lo2-lo1)*Math.PI/180;const h=Math.sin(dLa/2)**2+Math.cos(la1*Math.PI/180)*Math.cos(la2*Math.PI/180)*Math.sin(dLo/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h))*1.25);} // x1.25 faktor jalan
+function fmtRp(n){return "Rp"+(Math.round(n/1000)*1000).toLocaleString("id-ID");}
+function cari(e){
+  e.preventDefault();
+  const asal=$("asal").value,tujuan=$("tujuan").value,jenis=$("jenis").value,berat=+$("berat").value,tgl=$("tanggal").value,pref=$("truk").value;
+  const err=$("err");err.textContent="";
+  if(asal===tujuan){err.textContent="Kota asal dan tujuan tidak boleh sama.";return;}
+  if(!berat||berat<1){err.textContent="Isi berat muatan (kg) yang benar.";return;}
+  if(!tgl){err.textContent="Pilih tanggal kirim.";return;}
+  const km=jarak(asal,tujuan),hari=new Date(tgl+"T00:00:00").getDay();
+  const hasil=ARMADA.map(a=>{
+    const[nama,basis,rute,truk,rating,hariKosong]=a;const spec=TRUK[truk];
+    if(berat>spec.kap)return null;
+    let skor=40;
+    if(rute.includes(asal)&&rute.includes(tujuan))skor+=35;else if(rute.includes(asal)||rute.includes(tujuan))skor+=15;
+    if(basis===asal)skor+=10;
+    if(hariKosong.includes(hari))skor+=10;
+    skor+=Math.round((rating-4.5)*10);
+    if(pref&&pref===truk)skor+=8; if(pref&&pref!==truk)skor-=12;
+    if(jenis==="Barang mudah pecah"&&truk==="Pickup / L300")skor+=4;
+    const ongkos=(spec.base+km*spec.perkm)*(0.85+0.15*Math.min(1,berat/spec.kap));
+    return{nama,basis,truk,rating,skor:Math.min(99,skor),km,ongkos,kap:spec.kap,pas:hariKosong.includes(hari),rute:rute.join(" · ")};
+  }).filter(Boolean).sort((x,y)=>y.skor-x.skor).slice(0,5);
+  const box=$("hasil");$("summary").style.display="none";
+  if(!hasil.length){box.innerHTML='<div class="empty">Belum ada armada contoh yang kapasitasnya cukup untuk '+berat.toLocaleString("id-ID")+' kg di rute ini. Coba bagi muatan jadi dua kiriman, atau pilih truk lebih besar.</div>';return;}
+  box.innerHTML='<p class="meta" style="margin-bottom:12px">Rute <b>'+asal+" → "+tujuan+"</b> · ±"+km+" km · "+berat.toLocaleString("id-ID")+" kg · "+jenis+" · "+new Date(tgl+"T00:00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+"</p>"+
+   hasil.map((h,i)=>'<div class="result'+(i===0?" top":"")+'"><div class="rhead"><span class="rname">'+(i===0?"🥇 ":"")+h.nama+'</span><span class="score">Kecocokan '+h.skor+"%</span></div>"+
+   '<div class="meta">Basis '+h.basis+" · "+h.truk+" (kapasitas "+h.kap.toLocaleString("id-ID")+" kg) · ⭐ "+h.rating.toFixed(1)+"</div>"+
+   '<div class="tags"><span class="tag">Rute rutin: '+h.rute+"</span>"+(h.pas?'<span class="tag">✅ Jadwal kosong di tanggalmu</span>':'<span class="tag">🗓️ Perlu konfirmasi jadwal</span>')+"</div>"+
+   '<div class="price">'+fmtRp(h.ongkos*0.92)+" – "+fmtRp(h.ongkos*1.08)+' <small>estimasi ongkos</small></div>'+
+   '<button class="pick" data-i="'+i+'">Pilih transporter ini</button></div>').join("");
+  box.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{
+    const h=hasil[+b.dataset.i];
+    const teks="Halo "+h.nama+", saya mau kirim muatan lewat MuatanKu.\nRute: "+asal+" → "+tujuan+" (±"+km+" km)\nBarang: "+jenis+", "+berat.toLocaleString("id-ID")+" kg\nTanggal: "+tgl+"\nTruk: "+h.truk+"\nEstimasi ongkos MuatanKu: "+fmtRp(h.ongkos*0.92)+" – "+fmtRp(h.ongkos*1.08)+"\nMohon konfirmasi ketersediaan & harga final. Terima kasih!";
+    const s=$("summary");s.style.display="block";s.textContent="📋 Ringkasan permintaan (salin & kirim ke transporter):\n\n"+teks;
+    if(navigator.clipboard)navigator.clipboard.writeText(teks).catch(()=>{});
+    s.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  try{const h=JSON.parse(localStorage.getItem("muatanku")||"[]");h.unshift(asal+" → "+tujuan+" · "+berat+" kg · "+tgl);localStorage.setItem("muatanku",JSON.stringify(h.slice(0,3)));renderHist();}catch(_){}
+}
+function renderHist(){try{const h=JSON.parse(localStorage.getItem("muatanku")||"[]");$("hist").innerHTML=h.length?"<b>Pencarian terakhir:</b>"+h.map(x=>"<div>• "+x+"</div>").join(""):"";}catch(_){}}
+renderHist();
+$("form").addEventListener("submit",cari);
+</script>
+</body>
+</html>
