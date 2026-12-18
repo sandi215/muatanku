@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>browser-node-test</title></head>
+<body>
+<div id="result">PENDING</div>
+<script src="browser.bundle.js"></script>
+<script>
+(async () => {
+  const out = [];
+  const log = (m) => { out.push(m); document.getElementById("result").textContent = out.join("\n"); document.title = out.join(" | ").slice(0, 200); };
+  try {
+    log("bundle loaded, SAB=" + (typeof SharedArrayBuffer !== "undefined") + ", isolated=" + window.crossOriginIsolated);
+    await window.SawerFiberBrowser.start((m) => log("start: " + m));
+    log("node started");
+    const info = await window.SawerFiberBrowser.nodeInfo();
+    log("pubkey=" + info.pubkey + " version=" + info.version + " peers=" + info.peersCount);
+    for (let i = 0; i < 12; i++) {
+      const peers = await window.SawerFiberBrowser.listPeers();
+      log("listPeers[" + i + "]=" + JSON.stringify(peers).slice(0, 300));
+      if (peers.peers && peers.peers.length > 0) break;
+      await new Promise((r) => setTimeout(r, 5000));
+    }
+    log("peers connected, creating invoice…");
+    const inv = await window.SawerFiberBrowser.newInvoice(10, "test invoice from browser node");
+    log("invoice=" + inv.invoiceAddress.slice(0, 60) + "...");
+    log("paymentHash=" + inv.invoice.data.paymentHash.slice(0, 20) + "...");
+    log("DONE-OK");
+  } catch (e) {
+    log("ERROR: " + (e && e.message ? e.message : e));
+    log("DONE-FAIL");
+  }
+})();
+</script>
+</body>
+</html>

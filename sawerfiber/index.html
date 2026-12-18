@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SawerFiber — Tip Indonesian creators in seconds, on Fiber</title>
+<meta name="description" content="SawerFiber is a tip jar for Indonesian creators. Fans send tiny tips over Fiber Network — fast, low-cost micropayments on CKB. No banks, no big fees.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">⚡ SawerFiber</a>
+  <nav class="topnav">
+    <a href="#/">Home</a>
+    <a href="#/creator">Tip Rani</a>
+    <a href="#/live">Live overlay</a>
+    <a href="#/dashboard">Dashboard</a>
+  </nav>
+  <div class="modebox">
+    <span class="net-badge" id="netBadge">● Fiber Testnet</span>
+    <label class="mode-label" for="modeSelect">Mode</label>
+    <select id="modeSelect" title="Node = real Fiber payment via local testnet nodes. Browser = real Fiber node in your browser (WASM). Demo = simulated, no real payment.">
+      <option value="node">Node (real)</option>
+      <option value="browser">Browser node (real)</option>
+      <option value="demo">Demo (simulated)</option>
+    </select>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="footer">
+  <p><strong>SawerFiber</strong> — a tip jar for Indonesian creators, powered by <a href="https://www.fiber.world" target="_blank" rel="noopener">Fiber Network</a> on Nervos CKB (testnet).</p>
+  <p id="modeNote">Node mode: tips are real Fiber payments between two local testnet nodes (creator node + fan node). Demo mode is clearly labelled simulation — no real payment happens.</p>
+  <p>Built for the Fiber Network Product Hackathon “Show Me the Use Case”. Testnet only — no real money.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
